@@ -5,7 +5,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 import org.bober.calculation.annotation.PrepareValuesProducer;
-import org.bober.calculation.annotation.ValuesProducerResult;
+import org.bober.calculation.annotation.ProducerResult;
 
 public class Demonstration {
 
@@ -19,20 +19,20 @@ public class Demonstration {
 
     @PrepareValuesProducer(MusicalInstrumentDrums.class)
     public static class DrummerDto extends MusicianDto {
-        @ValuesProducerResult(producer = DrummerHitsPerSecond.class, expAlias = "h", exp = "#h * 60")
+        @ProducerResult(producer = DrummerHitsPerSecond.class, expAlias = "h", exp = "#h * 60")
         Integer hitsPerMinute;
     }
 
 
     @PrepareValuesProducer(MusicalInstrumentGuitar.class)
     public static class GuitaristDto extends MusicianDto {
-        @ValuesProducerResult(producer = GuitarEffectsPedal.class, resultName = GuitarEffectsPedal.BOSS)
+        @ProducerResult(producer = GuitarEffectsPedal.class, resultName = GuitarEffectsPedal.BOSS)
         String effectsPedal;
     }
 
 
     public static class MusicianDto {
-        @ValuesProducerResult(producer = MusicalInstrumentProducer.class, exp = "toUpperCase()")
+        @ProducerResult(producer = MusicalInstrumentProducer.class, exp = "toUpperCase()")
         String instrument;
     }
 

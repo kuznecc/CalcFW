@@ -6,7 +6,7 @@ import java.util.concurrent.TimeUnit;
 
 import org.bober.calculation.AbstractValuesProducer;
 import org.bober.calculation.CalcFlow;
-import org.bober.calculation.annotation.ValuesProducerResult;
+import org.bober.calculation.annotation.ProducerResult;
 import org.openjdk.jmh.annotations.Benchmark;
 import org.openjdk.jmh.annotations.BenchmarkMode;
 import org.openjdk.jmh.annotations.Fork;
@@ -61,13 +61,13 @@ public class Benchmark_DelayedProducers {
 
 
     public static class Dto {
-        @ValuesProducerResult(producer = P1.class)
+        @ProducerResult(producer = P1.class)
         public String p1;
-        @ValuesProducerResult(producer = P2.class)
+        @ProducerResult(producer = P2.class)
         public String p2;
-        @ValuesProducerResult(producer = P3.class)
+        @ProducerResult(producer = P3.class)
         public String p3;
-        @ValuesProducerResult(producer = P4.class)
+        @ProducerResult(producer = P4.class)
         public String p4;
 
         @Override
@@ -82,17 +82,17 @@ public class Benchmark_DelayedProducers {
     }
 
     public static class P1 extends P {
-        @ValuesProducerResult(producer = P5.class)
+        @ProducerResult(producer = P5.class)
         public String externalResult;
     }
 
     public static class P2 extends P {
-        @ValuesProducerResult(producer = P8.class)
+        @ProducerResult(producer = P8.class)
         public String externalResult;
     }
 
     public static class P3 extends P {
-        @ValuesProducerResult(producer = P6.class)
+        @ProducerResult(producer = P6.class)
         public String externalResult;
     }
 
@@ -100,13 +100,13 @@ public class Benchmark_DelayedProducers {
     }
 
     public static class P5 extends P {
-        @ValuesProducerResult(producer = P2.class)
+        @ProducerResult(producer = P2.class)
         public String externalResult2;
-        @ValuesProducerResult(producer = P6.class)
+        @ProducerResult(producer = P6.class)
         public String externalResult6;
-        @ValuesProducerResult(producer = P9.class)
+        @ProducerResult(producer = P9.class)
         public String externalResult9;
-        @ValuesProducerResult(producer = P7.class)
+        @ProducerResult(producer = P7.class)
         public String externalResult7;
     }
 
@@ -114,7 +114,7 @@ public class Benchmark_DelayedProducers {
     }
 
     public static class P7 extends P {
-        @ValuesProducerResult(producer = P8.class)
+        @ProducerResult(producer = P8.class)
         public String externalResult;
     }
 

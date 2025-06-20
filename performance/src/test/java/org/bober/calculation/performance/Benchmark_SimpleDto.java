@@ -8,7 +8,7 @@ import java.util.concurrent.TimeUnit;
 
 import org.bober.calculation.CalcFlow;
 import org.bober.calculation.ValuesProducer;
-import org.bober.calculation.annotation.ValuesProducerResult;
+import org.bober.calculation.annotation.ProducerResult;
 import org.openjdk.jmh.annotations.Benchmark;
 import org.openjdk.jmh.annotations.BenchmarkMode;
 import org.openjdk.jmh.annotations.Fork;
@@ -51,12 +51,12 @@ public class Benchmark_SimpleDto {
 //    Benchmark_SimpleDto.graphSingleThread  avgt   20  0,008 ± 0,000  ms/op
 
     public static class Dto {
-        @ValuesProducerResult(producer = Producer.class)
+        @ProducerResult(producer = Producer.class)
         public String producerResult;
     }
 
     public static class Producer implements ValuesProducer {
-        @ValuesProducerResult(producer = Producer1.class)
+        @ProducerResult(producer = Producer1.class)
         public String externalResult;
 
         @Override
@@ -66,7 +66,7 @@ public class Benchmark_SimpleDto {
     }
 
     public static class Producer1 implements ValuesProducer {
-        @ValuesProducerResult(producer = Producer2.class)
+        @ProducerResult(producer = Producer2.class)
         public String externalResult;
 
         @Override
@@ -76,7 +76,7 @@ public class Benchmark_SimpleDto {
     }
 
     public static class Producer2 implements ValuesProducer {
-        @ValuesProducerResult(producer = Producer3.class)
+        @ProducerResult(producer = Producer3.class)
         public String externalResult;
 
         @Override
@@ -86,7 +86,7 @@ public class Benchmark_SimpleDto {
     }
 
     public static class Producer3 implements ValuesProducer {
-        @ValuesProducerResult(producer = Producer4.class)
+        @ProducerResult(producer = Producer4.class)
         public String externalResult;
 
         @Override

@@ -1,6 +1,6 @@
 package org.bober.calculation;
 
-import org.bober.calculation.annotation.ValuesProducerResult;
+import org.bober.calculation.annotation.ProducerResult;
 import org.junit.Test;
 
 import java.time.LocalDate;
@@ -41,17 +41,17 @@ public class RealValueTypesSettingTest extends AbstractCalcFlowTest {
 
 
     public static class Dto {
-        @ValuesProducerResult(producer = Producer.class, resultName = Producer.STRING)
+        @ProducerResult(producer = Producer.class, resultName = Producer.STRING)
         public String stringResult;
-        @ValuesProducerResult(producer = Producer.class, resultName = Producer.INTEGER)
+        @ProducerResult(producer = Producer.class, resultName = Producer.INTEGER)
         public Integer integerResult;
-        @ValuesProducerResult(producer = Producer.class, resultName = Producer.LONG)
+        @ProducerResult(producer = Producer.class, resultName = Producer.LONG)
         public Long longResult;
-        @ValuesProducerResult(producer = Producer.class, resultName = Producer.LOCAL_DATE)
+        @ProducerResult(producer = Producer.class, resultName = Producer.LOCAL_DATE)
         public LocalDate localDateResult;
-        @ValuesProducerResult(producer = Producer.class, resultName = Producer.UNNECESSARY, required = false)
+        @ProducerResult(producer = Producer.class, resultName = Producer.UNNECESSARY, required = false)
         public Object unnecessaryValue;
-        @ValuesProducerResult(producer = Producer.class, resultName = Producer.NULL_VALUE)
+        @ProducerResult(producer = Producer.class, resultName = Producer.NULL_VALUE)
         public String nullValue;
     }
 

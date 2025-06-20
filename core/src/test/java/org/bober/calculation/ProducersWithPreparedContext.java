@@ -1,6 +1,6 @@
 package org.bober.calculation;
 
-import org.bober.calculation.annotation.ValuesProducerResult;
+import org.bober.calculation.annotation.ProducerResult;
 import org.junit.Test;
 
 import java.util.Collections;
@@ -46,13 +46,13 @@ public class ProducersWithPreparedContext extends AbstractCalcFlowTest {
     }
 
     public static class TestDto {
-        @ValuesProducerResult(producer = Producer.class)
+        @ProducerResult(producer = Producer.class)
         public String producerResult;
     }
 
 
     public static class Producer implements ValuesProducer {
-        @ValuesProducerResult(producer = Contaner.class)
+        @ProducerResult(producer = Contaner.class)
         private String preparedValue;
 
         @Override

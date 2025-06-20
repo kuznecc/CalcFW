@@ -5,7 +5,7 @@ import org.bober.calculation.CalcFlowException;
 import org.bober.calculation.ContextBuilderUtil;
 import org.bober.calculation.ValuesProducer;
 import org.bober.calculation.annotation.PrepareValuesProducer;
-import org.bober.calculation.annotation.ValuesProducerResult;
+import org.bober.calculation.annotation.ProducerResult;
 import org.springframework.context.ApplicationContext;
 
 import java.lang.reflect.Field;
@@ -64,8 +64,8 @@ public class CalcContextBuilderRecursion implements CalcContextBuilder {
             instance = ContextBuilderUtil.makeNewInstance(clazz, springAppCtx);
             List<Field> classFieldsWithRespectToParents = ContextBuilderUtil.fetchClassFields(clazz);
             for (Field field : classFieldsWithRespectToParents) {
-                if (field.isAnnotationPresent(ValuesProducerResult.class)) {
-                    Class<? extends ValuesProducer> producerClass = field.getAnnotation(ValuesProducerResult.class).producer();
+                if (field.isAnnotationPresent(ProducerResult.class)) {
+                    Class<? extends ValuesProducer> producerClass = field.getAnnotation(ProducerResult.class).producer();
 
                     instantiateClassesRecursivelyAndWireResults(producerClass, springAppCtx, ctx);
 

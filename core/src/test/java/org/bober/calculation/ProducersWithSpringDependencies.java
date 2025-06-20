@@ -1,6 +1,6 @@
 package org.bober.calculation;
 
-import org.bober.calculation.annotation.ValuesProducerResult;
+import org.bober.calculation.annotation.ProducerResult;
 import org.junit.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
@@ -38,7 +38,7 @@ public class ProducersWithSpringDependencies extends AbstractCalcFlowTest {
 
 
     public static class TestDto {
-        @ValuesProducerResult(producer = Producer.class)
+        @ProducerResult(producer = Producer.class)
         public String producerResult;
     }
 

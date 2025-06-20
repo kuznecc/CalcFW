@@ -1,6 +1,6 @@
 package org.bober.calculation;
 
-import org.bober.calculation.annotation.ValuesProducerResult;
+import org.bober.calculation.annotation.ProducerResult;
 import org.junit.Test;
 
 import java.util.HashMap;
@@ -30,13 +30,13 @@ public class SpELProducerResultPostProcessing extends AbstractCalcFlowTest {
     }
 
     public static class Dto {
-        @ValuesProducerResult(producer = Producer.class)
+        @ProducerResult(producer = Producer.class)
         public String rawResult;
-        @ValuesProducerResult(producer = Producer.class, exp = "toUpperCase()")
+        @ProducerResult(producer = Producer.class, exp = "toUpperCase()")
         public String upperCaseResult;
-        @ValuesProducerResult(producer = Producer.class, exp = "#s + #s", expAlias = "s")
+        @ProducerResult(producer = Producer.class, exp = "#s + #s", expAlias = "s")
         public String concatenatedResult;
-        @ValuesProducerResult(producer = Producer.class, resultName = NULL_RESULT, exp = "toString()", required = false)
+        @ProducerResult(producer = Producer.class, resultName = NULL_RESULT, exp = "toString()", required = false)
         public String nullResult;
     }
 

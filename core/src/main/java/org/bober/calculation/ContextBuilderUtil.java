@@ -1,6 +1,6 @@
 package org.bober.calculation;
 
-import org.bober.calculation.annotation.ValuesProducerResult;
+import org.bober.calculation.annotation.ProducerResult;
 import org.springframework.beans.factory.config.AutowireCapableBeanFactory;
 import org.springframework.context.ApplicationContext;
 
@@ -97,7 +97,7 @@ public class ContextBuilderUtil {
     }
     public static void passProducerResultToField(Object instance, Field field, Map<Class, Object> producersCtx)
             throws CalcFlowException {
-        ValuesProducerResult annotation = field.getAnnotation(ValuesProducerResult.class);
+        ProducerResult annotation = field.getAnnotation(ProducerResult.class);
         Class<ValuesProducer>   producerClass = (Class<ValuesProducer>) annotation.producer();
         String                  producerResultName = annotation.resultName();
         boolean                 isResultRequired = annotation.required();

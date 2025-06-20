@@ -1,6 +1,6 @@
 package org.bober.calculation;
 
-import org.bober.calculation.annotation.ValuesProducerResult;
+import org.bober.calculation.annotation.ProducerResult;
 import org.junit.Test;
 
 import java.util.Collections;
@@ -51,14 +51,14 @@ public class AutowireProducersWithDependencies extends AbstractCalcFlowTest {
 
 
     public static class TestDto_ProducerCrossDependency {
-        @ValuesProducerResult(producer = ProducerCrossDepended.class)
+        @ProducerResult(producer = ProducerCrossDepended.class)
         public Integer producerResult;
     }
 
     public static class ProducerCrossDepended implements ValuesProducer {
-        @ValuesProducerResult(producer = TestProducer.class)
+        @ProducerResult(producer = TestProducer.class)
         private Integer testProducer;
-        @ValuesProducerResult(producer = TestValueSupplier.class)
+        @ProducerResult(producer = TestValueSupplier.class)
         private Integer valueSource;
 
         @Override
@@ -69,12 +69,12 @@ public class AutowireProducersWithDependencies extends AbstractCalcFlowTest {
     }
 
     public static class TestDto_ProducerWithDepended {
-        @ValuesProducerResult(producer = TestProducer.class, required = false)
+        @ProducerResult(producer = TestProducer.class, required = false)
         public Integer producerResult;
     }
 
     public static class TestProducer implements ValuesProducer {
-        @ValuesProducerResult(producer = TestValueSupplier.class, required = false)
+        @ProducerResult(producer = TestValueSupplier.class, required = false)
         private Integer valueSource;
 
         @Override

@@ -1,6 +1,6 @@
 package org.bober.calculation;
 
-import org.bober.calculation.annotation.ValuesProducerResult;
+import org.bober.calculation.annotation.ProducerResult;
 import org.springframework.expression.Expression;
 import org.springframework.expression.ExpressionParser;
 import org.springframework.expression.spel.standard.SpelExpressionParser;
@@ -18,9 +18,9 @@ public class SpELProcessor {
     private static Map<String, Expression> cachedExpressions = new HashMap<>();
 
     public static boolean isItSpelOnFieldDetected(Field field) {
-        ValuesProducerResult vpr = field.getAnnotation(ValuesProducerResult.class);
+        ProducerResult vpr = field.getAnnotation(ProducerResult.class);
         return vpr != null && vpr.producer() != null && vpr.resultName() != null
-                && vpr.exp() != null && !vpr.exp().equals(ValuesProducerResult.NO_EXPRESSION);
+                && vpr.exp() != null && !vpr.exp().equals(ProducerResult.NO_EXPRESSION);
     }
 
     public static Object evaluateSpelExpression(Field field, Map producersCtx) {
@@ -28,7 +28,7 @@ public class SpELProcessor {
             return null;
         }
 
-        ValuesProducerResult vpr = field.getAnnotation(ValuesProducerResult.class);
+        ProducerResult vpr = field.getAnnotation(ProducerResult.class);
         ValuesProducer producer = (ValuesProducer) producersCtx.get(vpr.producer());
         Object result = producer.getResult().get(vpr.resultName());
 
@@ -36,7 +36,7 @@ public class SpELProcessor {
             return null;
         }
 
-        return vpr.expAlias().equals(ValuesProducerResult.NO_EXP_ALIAS)
+        return vpr.expAlias().equals(ProducerResult.NO_EXP_ALIAS)
                 ? evaluateSpelExpression(result, vpr.exp())
                 : evaluateSpelExpression(vpr.expAlias(), result, vpr.exp());
     }

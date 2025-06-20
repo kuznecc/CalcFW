@@ -1,6 +1,6 @@
 package org.bober.calculation;
 
-import org.bober.calculation.annotation.ValuesProducerResult;
+import org.bober.calculation.annotation.ProducerResult;
 import org.junit.Test;
 
 import java.util.Collections;
@@ -69,23 +69,23 @@ public class AutowireProducers extends AbstractCalcFlowTest {
     }
 
     public static class TestDto_OneProducer {
-        @ValuesProducerResult(producer = TestProducer.class)
+        @ProducerResult(producer = TestProducer.class)
         public Integer producerResult;
     }
 
     public static class TestDto_TwoEqProducers {
-        @ValuesProducerResult(producer = TestProducer.class)
+        @ProducerResult(producer = TestProducer.class)
         public Integer simpleProducerResult;
 
-        @ValuesProducerResult(producer = TestProducer.class)
+        @ProducerResult(producer = TestProducer.class)
         public Integer anotherSimpleProducerResult;
     }
 
     public static class TestDto_TwoDifProducers {
-        @ValuesProducerResult(producer = TestProducer.class)
+        @ProducerResult(producer = TestProducer.class)
         public Integer simpleProducerResult;
 
-        @ValuesProducerResult(producer = AnotherTestProducer.class)
+        @ProducerResult(producer = AnotherTestProducer.class)
         public Integer anotherSimpleProducerResult;
     }
 

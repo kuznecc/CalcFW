@@ -1,7 +1,7 @@
 package org.bober.calculation;
 
 import org.bober.calculation.annotation.PrepareValuesProducer;
-import org.bober.calculation.annotation.ValuesProducerResult;
+import org.bober.calculation.annotation.ProducerResult;
 import org.junit.Test;
 
 import java.util.Collections;
@@ -33,13 +33,13 @@ public class OnDtoClassProducers extends AbstractCalcFlowTest {
 
     @PrepareValuesProducer(ValueSourceImpl.class)
     public static class TestDto {
-        @ValuesProducerResult(producer = Producer.class)
+        @ProducerResult(producer = Producer.class)
         public Integer producerResult;
     }
 
 
     public static class Producer implements ValuesProducer {
-        @ValuesProducerResult(producer = ValueSource.class)
+        @ProducerResult(producer = ValueSource.class)
         private Integer valueSource;
 
         @Override

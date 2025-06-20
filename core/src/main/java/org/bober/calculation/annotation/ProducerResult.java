@@ -13,7 +13,7 @@ import java.lang.annotation.Target;
  */
 @Retention(RetentionPolicy.RUNTIME)
 @Target(ElementType.FIELD)
-public @interface ValuesProducerResult {
+public @interface ProducerResult {
     String NO_EXPRESSION = "noExpression";
     String NO_EXP_ALIAS = "noExpressionAlias";
 

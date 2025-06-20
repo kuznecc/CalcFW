@@ -9,7 +9,7 @@ import org.bober.calculation.CalcFlowException;
 import org.bober.calculation.ContextBuilderUtil;
 import org.bober.calculation.ValuesProducer;
 import org.bober.calculation.annotation.PrepareValuesProducer;
-import org.bober.calculation.annotation.ValuesProducerResult;
+import org.bober.calculation.annotation.ProducerResult;
 import org.springframework.context.ApplicationContext;
 
 import java.lang.reflect.Field;
@@ -126,8 +126,8 @@ public class CalcContextBuilderGraph implements CalcContextBuilder {
         List<Field> classFields = ContextBuilderUtil.fetchClassFields(clazz);
 
         for (Field field : classFields) {
-            if (field.isAnnotationPresent(ValuesProducerResult.class)) {
-                Class<? extends ValuesProducer> producerClass = field.getAnnotation(ValuesProducerResult.class).producer();
+            if (field.isAnnotationPresent(ProducerResult.class)) {
+                Class<? extends ValuesProducer> producerClass = field.getAnnotation(ProducerResult.class).producer();
                 if (producerClass.isInterface()) {
                     producerClass = matchInterfaceToClass(producerClass);
                 }
@@ -190,7 +190,7 @@ public class CalcContextBuilderGraph implements CalcContextBuilder {
         private void passProducerResultsToInstance(Class clazz, Object instance) {
             List<Field> classFieldsWithRespectToParents = ContextBuilderUtil.fetchClassFields(clazz);
             classFieldsWithRespectToParents.stream()
-                    .filter(field -> field.isAnnotationPresent(ValuesProducerResult.class))
+                    .filter(field -> field.isAnnotationPresent(ProducerResult.class))
                     .forEach(field -> passProducerResultsToField(clazz, instance, field));
         }
 
