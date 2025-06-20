@@ -23,7 +23,7 @@ public class Benchmark_DelayedProducers {
     @OutputTimeUnit(TimeUnit.MILLISECONDS)
     @Warmup(iterations = 4)
     @Fork(1)
-    public Object recursion() {
+    public Object recursion() throws InstantiationException, IllegalAccessException {
         CalcFlow flow = CalcFlow.recursive();
         Dto dto = flow.produceClass(Dto.class);
         return dto;
@@ -36,7 +36,7 @@ public class Benchmark_DelayedProducers {
     @OutputTimeUnit(TimeUnit.MILLISECONDS)
     @Warmup(iterations = 4)
     @Fork(1)
-    public Object recursionMultiThread() {
+    public Object recursionMultiThread() throws InstantiationException, IllegalAccessException {
         CalcFlow flow = CalcFlow.parallelRecursion();
         Dto dto = flow.produceClass(Dto.class);
         return dto;
@@ -50,7 +50,7 @@ public class Benchmark_DelayedProducers {
     @OutputTimeUnit(TimeUnit.MILLISECONDS)
     @Warmup(iterations = 4)
     @Fork(1)
-    public Object graphSingleThread() {
+    public Object graphSingleThread() throws InstantiationException, IllegalAccessException {
         CalcFlow flow = CalcFlow.graph();
         Dto dto = flow.produceClass(Dto.class);
         return dto;

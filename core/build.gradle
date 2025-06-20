@@ -4,10 +4,15 @@ version = '1.0-SNAPSHOT'
 ext.springVersion = "4.2.1.RELEASE"
 
 dependencies {
-    compile "org.springframework:spring-beans:$springVersion"
-    compile "org.springframework:spring-context:$springVersion"
-    compile "org.springframework:spring-expression:$springVersion"
-    compile "com.google.guava:guava:19.0"
-    testCompile "junit:junit:4.12"
-    testCompile "org.springframework:spring-test:$springVersion"
+    implementation "org.springframework:spring-beans:$springVersion"
+    implementation "org.springframework:spring-context:$springVersion"
+    implementation "org.springframework:spring-expression:$springVersion"
+    implementation "com.google.guava:guava:19.0"
+    testImplementation "junit:junit:4.12"
+    testImplementation "org.springframework:spring-test:$springVersion"
+}
+
+
+test {
+    jvmArgs += '--add-opens=java.base/java.lang=ALL-UNNAMED'
 }

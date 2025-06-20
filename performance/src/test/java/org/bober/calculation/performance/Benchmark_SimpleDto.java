@@ -23,7 +23,7 @@ public class Benchmark_SimpleDto {
     @OutputTimeUnit(TimeUnit.MILLISECONDS)
     @Warmup(iterations = 4)
     @Fork(1)
-    public Object recursion() {
+    public Object recursion() throws InstantiationException, IllegalAccessException {
         CalcFlow flow = CalcFlow.recursive();
         Dto dto = flow.produceClass(Dto.class);
         return dto;
@@ -39,7 +39,7 @@ public class Benchmark_SimpleDto {
     @OutputTimeUnit(TimeUnit.MILLISECONDS)
     @Warmup(iterations = 4)
     @Fork(1)
-    public Object graphSingleThread() {
+    public Object graphSingleThread() throws InstantiationException, IllegalAccessException {
         CalcFlow flow = CalcFlow.recursive();
         Dto dto = flow.produceClass(Dto.class);
         return dto;
