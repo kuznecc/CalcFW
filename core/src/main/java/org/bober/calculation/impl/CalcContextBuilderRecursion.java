@@ -4,7 +4,6 @@ import org.bober.calculation.CalcContextBuilder;
 import org.bober.calculation.CalcFlowException;
 import org.bober.calculation.ContextBuilderUtil;
 import org.bober.calculation.ValuesProducer;
-import org.bober.calculation.annotation.PrepareValuesProducer;
 import org.bober.calculation.annotation.ProducerResult;
 import org.springframework.context.ApplicationContext;
 
@@ -23,7 +22,6 @@ public class CalcContextBuilderRecursion implements CalcContextBuilder {
         Map<Class, Object> producersCtx = preparedProducersCtx != null ? preparedProducersCtx : new HashMap<>();
 
         try {
-            instantiateProducersFromClassAnnotations(clazz, springAppCtx, producersCtx);
             instantiateClassesRecursivelyAndWireResults(clazz, springAppCtx, producersCtx);
         } catch (CalcFlowException e) {
             String msg = String.format("Error due building class %s", clazz.getName());
@@ -31,25 +29,6 @@ public class CalcContextBuilderRecursion implements CalcContextBuilder {
         }
 
         return (T) producersCtx.get(clazz);
-    }
-
-    private void instantiateProducersFromClassAnnotations(Class<?> clazz, ApplicationContext springAppCtx,
-                                                          Map<Class, Object> ctx)
-            throws CalcFlowException {
-        List<Class> relatedClasses = ContextBuilderUtil.buildReversedClassInherentChain(clazz);
-        for (Class rClazz : relatedClasses) {
-            if (rClazz.isAnnotationPresent(PrepareValuesProducer.class)) {
-                Class<? extends ValuesProducer>[] onClassProducers =
-                        ((Class<?>) rClazz).getAnnotation(PrepareValuesProducer.class).value();
-                for (Class<? extends ValuesProducer> producerClass : onClassProducers) {
-                    try {
-                        instantiateClassesRecursivelyAndWireResults(producerClass, springAppCtx, ctx);
-                    } catch (CalcFlowException e) {
-                        throw new CalcFlowException("Processing @PrepareValuesProducer", e);
-                    }
-                }
-            }
-        }
     }
 
     private void instantiateClassesRecursivelyAndWireResults(Class clazz, ApplicationContext springAppCtx,

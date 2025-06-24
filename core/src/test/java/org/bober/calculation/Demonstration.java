@@ -4,7 +4,6 @@ package org.bober.calculation;
 import java.util.HashMap;
 import java.util.Map;
 
-import org.bober.calculation.annotation.PrepareValuesProducer;
 import org.bober.calculation.annotation.ProducerResult;
 
 public class Demonstration {
@@ -17,25 +16,22 @@ public class Demonstration {
     }
 
 
-    @PrepareValuesProducer(MusicalInstrumentDrums.class)
-    public static class DrummerDto extends MusicianDto {
+    public static class DrummerDto {
+        @ProducerResult(producer = MusicalInstrumentDrums.class, exp = "toUpperCase()")
+        String instrument;
+
         @ProducerResult(producer = DrummerHitsPerSecond.class, expAlias = "h", exp = "#h * 60")
         Integer hitsPerMinute;
     }
 
 
-    @PrepareValuesProducer(MusicalInstrumentGuitar.class)
-    public static class GuitaristDto extends MusicianDto {
+    public static class GuitaristDto {
+        @ProducerResult(producer = MusicalInstrumentGuitar.class, exp = "toUpperCase()")
+        String instrument;
+
         @ProducerResult(producer = GuitarEffectsPedal.class, resultName = GuitarEffectsPedal.BOSS)
         String effectsPedal;
     }
-
-
-    public static class MusicianDto {
-        @ProducerResult(producer = MusicalInstrumentProducer.class, exp = "toUpperCase()")
-        String instrument;
-    }
-
 
     public static class DrummerHitsPerSecond extends AbstractValuesProducer {
         @Override
@@ -57,7 +53,7 @@ public class Demonstration {
     }
 
 
-    public static class MusicalInstrumentGuitar extends AbstractValuesProducer implements MusicalInstrumentProducer {
+    public static class MusicalInstrumentGuitar extends AbstractValuesProducer implements ValuesProducer {
         @Override
         protected Map<String, Object> produce() {
             return wrapSingleResult("Guitar");
@@ -65,15 +61,11 @@ public class Demonstration {
     }
 
 
-    public static class MusicalInstrumentDrums extends AbstractValuesProducer implements MusicalInstrumentProducer {
+    public static class MusicalInstrumentDrums extends AbstractValuesProducer implements ValuesProducer {
         @Override
         protected Map<String, Object> produce() {
             return wrapSingleResult("drums");
         }
-    }
-
-
-    public static interface MusicalInstrumentProducer extends ValuesProducer {
     }
 
 }

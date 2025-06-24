@@ -8,7 +8,6 @@ import org.bober.calculation.CalcContextBuilder;
 import org.bober.calculation.CalcFlowException;
 import org.bober.calculation.ContextBuilderUtil;
 import org.bober.calculation.ValuesProducer;
-import org.bober.calculation.annotation.PrepareValuesProducer;
 import org.bober.calculation.annotation.ProducerResult;
 import org.springframework.context.ApplicationContext;
 
@@ -99,23 +98,10 @@ public class CalcContextBuilderGraph implements CalcContextBuilder {
 
     private void cachedRelations(Class clazz) {
         if (!cachedRelations.containsKey(clazz)) {
-            processOnClassAnnotation(clazz);
             initRelations(clazz);
             cachedRelations.put(clazz, relations);
         }
         relations = cachedRelations.get(clazz);
-    }
-
-    private void processOnClassAnnotation(Class<?> clazz) {
-        producerInterfaceImplementations = new HashSet<>();
-
-        List<Class> relatedClasses = ContextBuilderUtil.buildReversedClassInherentChain(clazz);
-        for (Class rClazz : relatedClasses) {
-            if (rClazz.isAnnotationPresent(PrepareValuesProducer.class)) {
-                producerInterfaceImplementations.addAll(Arrays.asList(
-                        ((Class<?>) rClazz).getAnnotation(PrepareValuesProducer.class).value()));
-            }
-        }
     }
 
     private void initRelations(Class clazz) {

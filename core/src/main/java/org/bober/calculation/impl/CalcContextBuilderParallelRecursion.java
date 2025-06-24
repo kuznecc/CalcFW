@@ -14,7 +14,6 @@ import java.util.stream.Stream;
 import org.bober.calculation.CalcContextBuilder;
 import org.bober.calculation.CalcFlowException;
 import org.bober.calculation.ContextBuilderUtil;
-import org.bober.calculation.annotation.PrepareValuesProducer;
 import org.bober.calculation.annotation.ProducerResult;
 import org.springframework.context.ApplicationContext;
 
@@ -91,17 +90,11 @@ public class CalcContextBuilderParallelRecursion implements CalcContextBuilder {
 
         private List<Class> getRelatedProducers(Class clazz) {
             if (!relatedProducers.containsKey(clazz)) {
-                Stream<Class> onClassProducers = ContextBuilderUtil.buildReversedClassInherentChain(clazz).stream()
-                        .filter(c -> c.isAnnotationPresent(PrepareValuesProducer.class))
-                        .map(c -> ((Class<?>) c).getAnnotation(PrepareValuesProducer.class).value())
-                        .flatMap(Arrays::stream);
-
                 Stream<Class> onFieldProducers = getAnnotatedFields(clazz).stream()
                         .map(field -> (Class) field.getAnnotation(ProducerResult.class).producer())
                         .filter(p-> !p.isInterface());
 
-                List<Class> producers = Stream
-                        .concat(onClassProducers, onFieldProducers)
+                List<Class> producers = onFieldProducers
                         .distinct()
                         .collect(toList());
 

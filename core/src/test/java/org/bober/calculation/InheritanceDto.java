@@ -1,6 +1,5 @@
 package org.bober.calculation;
 
-import org.bober.calculation.annotation.PrepareValuesProducer;
 import org.bober.calculation.annotation.ProducerResult;
 import org.junit.Test;
 
@@ -39,35 +38,29 @@ public class InheritanceDto extends AbstractCalcFlowTest {
     }
 
 
-    @PrepareValuesProducer(Producer2.class)
     public static class ChildDto extends ParentDto{
         @ProducerResult(producer = Producer4.class)
         public Integer childFieldProducer;
-        @ProducerResult(producer = P2Interface.class)
+        @ProducerResult(producer = Producer2.class)
         public Integer childClassProducer;
     }
 
-    @PrepareValuesProducer(Producer1.class)
     public static class ParentDto {
         @ProducerResult(producer = Producer3.class)
         public Integer parentFieldProducer;
-        @ProducerResult(producer = P1Interface.class)
+        @ProducerResult(producer = Producer1.class)
         public Integer parentClassProducer;
     }
 
 
-    public interface P1Interface extends ValuesProducer { }
-
-    public static class Producer1 implements P1Interface{
+    public static class Producer1 implements ValuesProducer{
         @Override
         public Map<String, Object> getResult() {
             return singletonMap(RESULT, (Object) VALUE);
         }
     }
 
-    public interface P2Interface extends ValuesProducer { }
-
-    public static class Producer2 implements P2Interface{
+    public static class Producer2 implements ValuesProducer{
         @Override
         public Map<String, Object> getResult() {
             return singletonMap(RESULT, (Object) VALUE);
