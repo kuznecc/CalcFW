@@ -11,6 +11,7 @@ import static java.util.Collections.emptyMap;
 import static org.bober.calculation.SpELProcessor.evaluateSpelExpression;
 import static org.bober.calculation.SpELProcessor.isItSpelOnFieldDetected;
 
+@Deprecated
 public class ContextBuilderUtil {
 
     private static final Map<Class, List<Field>> classFieldsCache = new HashMap<>();

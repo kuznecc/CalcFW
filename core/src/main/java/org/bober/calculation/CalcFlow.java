@@ -7,6 +7,7 @@ import org.springframework.context.ApplicationContext;
 
 import java.util.Map;
 
+@Deprecated
 public class CalcFlow {
 
 

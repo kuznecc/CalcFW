@@ -36,19 +36,16 @@ public class SpELProcessor {
             return null;
         }
 
-        return vpr.expAlias().equals(ProducerResult.NO_EXP_ALIAS)
-                ? evaluateSpelExpression(result, vpr.exp())
-                : evaluateSpelExpression(vpr.expAlias(), result, vpr.exp());
-    }
-
-    public static Object evaluateSpelExpression(Object obj, String expression) {
-        return getExpression(expression).getValue(obj);
+        return evaluateSpelExpression(vpr.expAlias(), result, vpr.exp());
     }
 
     public static Object evaluateSpelExpression(String alias, Object object, String expression) {
-        StandardEvaluationContext spelCtx = new StandardEvaluationContext();
-        spelCtx.setVariable(alias, object);
+        if (alias.equals(ProducerResult.NO_EXP_ALIAS)) {
+            return getExpression(expression).getValue(object);
+        }
 
+        var spelCtx = new StandardEvaluationContext();
+        spelCtx.setVariable(alias, object);
         return getExpression(expression).getValue(spelCtx);
     }
 

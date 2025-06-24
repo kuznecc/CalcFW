@@ -15,6 +15,7 @@ import java.util.Map;
 // todo: do we need to process @PrepareValuesProducer on @ValuesProducerResult
 // todo: add caching of dto and producers structure to eliminate redundant on fields iteration
 // todo: ? add loggers ?
+@Deprecated
 public class CalcContextBuilderRecursion implements CalcContextBuilder {
 
     @Override

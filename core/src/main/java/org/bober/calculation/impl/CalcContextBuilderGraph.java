@@ -17,6 +17,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.Collectors;
 
 // All processed classes should have only one instance
+@Deprecated
 public class CalcContextBuilderGraph implements CalcContextBuilder {
     private static final Map<Class, SetMultimap<Class, Class>> cachedRelations = new HashMap<>();
     private static final Map<Class, Set<Class>> cachedAllRelatedClasses = new HashMap<>();

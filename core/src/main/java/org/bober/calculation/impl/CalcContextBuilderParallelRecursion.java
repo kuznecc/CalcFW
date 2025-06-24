@@ -17,6 +17,7 @@ import org.bober.calculation.ContextBuilderUtil;
 import org.bober.calculation.annotation.ProducerResult;
 import org.springframework.context.ApplicationContext;
 
+@Deprecated
 public class CalcContextBuilderParallelRecursion implements CalcContextBuilder {
 
     @Override
