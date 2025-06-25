@@ -1,11 +1,12 @@
 package org.bober.calculation;
 
 
+import org.bober.calculation.annotation.ProducerResult;
+
 import java.util.HashMap;
 import java.util.Map;
 
-import org.bober.calculation.annotation.ProducerResult;
-
+@Deprecated
 public class Demonstration {
 
     public static void main(String[] args) throws Exception {
@@ -43,6 +44,7 @@ public class Demonstration {
     public static class GuitarEffectsPedal extends AbstractValuesProducer {
         public static final String ELECTRO_HARMONIX = "Electro-Harmonix";
         public static final String BOSS = "boss";
+
         @Override
         protected Map<String, Object> produce() {
             HashMap<String, Object> result = new HashMap<>();
