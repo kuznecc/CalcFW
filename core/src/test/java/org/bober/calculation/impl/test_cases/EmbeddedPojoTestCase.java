@@ -4,7 +4,6 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.bober.calculation.impl.AbstractValuesProducer;
-import org.bober.calculation.api.annotation.EmbeddedCalculatedPojo;
 import org.bober.calculation.api.annotation.ProducerResult;
 
 import java.util.List;
@@ -40,7 +39,7 @@ public class EmbeddedPojoTestCase extends CalcFlowTestCase<EmbeddedPojoTestCase.
     @NoArgsConstructor
     @AllArgsConstructor
     public static class TestCase {
-        @EmbeddedCalculatedPojo
+        @org.bober.calculation.api.annotation.EmbeddedPojo
         private EmbeddedPojo embeddedPojo;
     }
 

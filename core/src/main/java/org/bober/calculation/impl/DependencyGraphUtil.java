@@ -74,7 +74,7 @@ class DependencyGraphUtil {
     }
 
     private static List<Class<?>> extractProducerTypes(Field field) {
-        if (field.isAnnotationPresent(EmbeddedCalculatedPojo.class)) {
+        if (field.isAnnotationPresent(EmbeddedPojo.class)) {
             return List.of(field.getType());
         }
         Class<?> producer = null;

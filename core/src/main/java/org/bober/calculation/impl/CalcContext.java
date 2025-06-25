@@ -4,7 +4,7 @@ import org.apache.commons.lang3.reflect.FieldUtils;
 import org.apache.commons.lang3.tuple.Pair;
 import org.bober.calculation.api.exception.CalcFlowException;
 import org.bober.calculation.api.ValuesProducer;
-import org.bober.calculation.api.annotation.EmbeddedCalculatedPojo;
+import org.bober.calculation.api.annotation.EmbeddedPojo;
 import org.bober.calculation.api.annotation.ProducerResult;
 import org.bober.calculation.api.annotation.ProducerResultCollection;
 import org.bober.calculation.api.annotation.ProducerResultMap;
@@ -58,7 +58,7 @@ class CalcContext {
         Object newFieldValue;
 
         try {
-            if (field.isAnnotationPresent(EmbeddedCalculatedPojo.class)) {
+            if (field.isAnnotationPresent(EmbeddedPojo.class)) {
                 newFieldValue = getEmbeddedPojoValue(field, this);
             } else if (field.isAnnotationPresent(ProducerResult.class)) {
                 newFieldValue = getProducerResultValue(field, this);
