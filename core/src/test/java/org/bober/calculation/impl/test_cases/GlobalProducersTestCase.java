@@ -3,10 +3,10 @@ package org.bober.calculation.impl.test_cases;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import org.bober.calculation.AbstractValuesProducer;
-import org.bober.calculation.annotation.GlobalValueProducer;
-import org.bober.calculation.annotation.ProducerResult;
-import org.bober.calculation.annotation.ProducerResultCollection;
+import org.bober.calculation.impl.AbstractValuesProducer;
+import org.bober.calculation.api.annotation.GlobalValueProducer;
+import org.bober.calculation.api.annotation.ProducerResult;
+import org.bober.calculation.api.annotation.ProducerResultCollection;
 
 import java.util.List;
 import java.util.Map;

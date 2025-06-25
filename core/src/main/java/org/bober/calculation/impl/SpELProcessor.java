@@ -1,6 +1,7 @@
-package org.bober.calculation;
+package org.bober.calculation.impl;
 
-import org.bober.calculation.annotation.ProducerResult;
+import org.bober.calculation.api.ValuesProducer;
+import org.bober.calculation.api.annotation.ProducerResult;
 import org.springframework.expression.Expression;
 import org.springframework.expression.ExpressionParser;
 import org.springframework.expression.spel.standard.SpelExpressionParser;

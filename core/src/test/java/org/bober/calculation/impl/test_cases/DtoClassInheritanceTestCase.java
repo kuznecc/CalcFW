@@ -1,8 +1,8 @@
 package org.bober.calculation.impl.test_cases;
 
 import lombok.*;
-import org.bober.calculation.AbstractValuesProducer;
-import org.bober.calculation.annotation.ProducerResult;
+import org.bober.calculation.impl.AbstractValuesProducer;
+import org.bober.calculation.api.annotation.ProducerResult;
 
 import java.util.List;
 import java.util.Map;

@@ -1,6 +1,6 @@
 package org.bober.calculation.impl.test_cases;
 
-import org.bober.calculation.AbstractValuesProducer;
+import org.bober.calculation.impl.AbstractValuesProducer;
 
 import java.util.List;
 

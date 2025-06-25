@@ -1,6 +1,6 @@
 package org.bober.calculation;
 
-import org.bober.calculation.impl.CalcContextBuilderGraph;
+import org.bober.calculation.api.CalcContextBuilder;
 import org.bober.calculation.impl.CalcContextBuilderParallelRecursion;
 import org.bober.calculation.impl.CalcContextBuilderRecursion;
 import org.springframework.context.ApplicationContext;
@@ -13,10 +13,6 @@ public class CalcFlow {
 
     public static CalcFlow recursive() {
         return new CalcFlow(CalcContextBuilderRecursion.class);
-    }
-
-    public static CalcFlow graph() {
-        return new CalcFlow(CalcContextBuilderGraph.class);
     }
 
     public static CalcFlow parallelRecursion() {

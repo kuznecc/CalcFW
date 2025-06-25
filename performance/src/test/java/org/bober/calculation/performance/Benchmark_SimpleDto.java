@@ -7,8 +7,8 @@ import java.util.Map;
 import java.util.concurrent.TimeUnit;
 
 import org.bober.calculation.CalcFlow;
-import org.bober.calculation.ValuesProducer;
-import org.bober.calculation.annotation.ProducerResult;
+import org.bober.calculation.api.ValuesProducer;
+import org.bober.calculation.api.annotation.ProducerResult;
 import org.openjdk.jmh.annotations.Benchmark;
 import org.openjdk.jmh.annotations.BenchmarkMode;
 import org.openjdk.jmh.annotations.Fork;

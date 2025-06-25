@@ -3,8 +3,8 @@ package org.bober.calculation.impl.test_cases;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import org.bober.calculation.AbstractValuesProducer;
-import org.bober.calculation.annotation.ProducerResult;
+import org.bober.calculation.impl.AbstractValuesProducer;
+import org.bober.calculation.api.annotation.ProducerResult;
 
 import java.time.LocalDate;
 import java.util.HashMap;

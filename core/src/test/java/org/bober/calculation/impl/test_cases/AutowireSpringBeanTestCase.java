@@ -3,7 +3,7 @@ package org.bober.calculation.impl.test_cases;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import org.bober.calculation.AbstractValuesProducer;
+import org.bober.calculation.impl.AbstractValuesProducer;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.context.annotation.Bean;

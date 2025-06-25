@@ -1,4 +1,4 @@
-package org.bober.calculation;
+package org.bober.calculation.api;
 
 import java.util.Map;
 

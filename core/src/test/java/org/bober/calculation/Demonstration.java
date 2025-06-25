@@ -1,7 +1,9 @@
 package org.bober.calculation;
 
 
-import org.bober.calculation.annotation.ProducerResult;
+import org.bober.calculation.api.ValuesProducer;
+import org.bober.calculation.api.annotation.ProducerResult;
+import org.bober.calculation.impl.AbstractValuesProducer;
 
 import java.util.HashMap;
 import java.util.Map;

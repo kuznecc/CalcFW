@@ -4,8 +4,8 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.Value;
-import org.bober.calculation.AbstractValuesProducer;
-import org.bober.calculation.annotation.ProducerResult;
+import org.bober.calculation.impl.AbstractValuesProducer;
+import org.bober.calculation.api.annotation.ProducerResult;
 
 import java.util.List;
 import java.util.Map;

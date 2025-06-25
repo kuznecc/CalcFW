@@ -1,6 +1,8 @@
-package org.bober.calculation;
+package org.bober.calculation.impl;
 
-import org.bober.calculation.annotation.ProducerResult;
+import org.bober.calculation.api.ValuesProducer;
+import org.bober.calculation.api.annotation.ProducerResult;
+import org.bober.calculation.api.exception.CalcFlowException;
 import org.springframework.beans.factory.config.AutowireCapableBeanFactory;
 import org.springframework.context.ApplicationContext;
 
@@ -8,8 +10,8 @@ import java.lang.reflect.Field;
 import java.util.*;
 
 import static java.util.Collections.emptyMap;
-import static org.bober.calculation.SpELProcessor.evaluateSpelExpression;
-import static org.bober.calculation.SpELProcessor.isItSpelOnFieldDetected;
+import static org.bober.calculation.impl.SpELProcessor.evaluateSpelExpression;
+import static org.bober.calculation.impl.SpELProcessor.isItSpelOnFieldDetected;
 
 @Deprecated
 public class ContextBuilderUtil {

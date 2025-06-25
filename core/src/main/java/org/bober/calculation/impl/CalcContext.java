@@ -3,12 +3,12 @@ package org.bober.calculation.impl;
 import lombok.SneakyThrows;
 import org.apache.commons.lang3.reflect.FieldUtils;
 import org.apache.commons.lang3.tuple.Pair;
-import org.bober.calculation.CalcFlowException;
-import org.bober.calculation.ValuesProducer;
-import org.bober.calculation.annotation.EmbeddedCalculatedPojo;
-import org.bober.calculation.annotation.ProducerResult;
-import org.bober.calculation.annotation.ProducerResultCollection;
-import org.bober.calculation.annotation.ProducerResultMap;
+import org.bober.calculation.api.exception.CalcFlowException;
+import org.bober.calculation.api.ValuesProducer;
+import org.bober.calculation.api.annotation.EmbeddedCalculatedPojo;
+import org.bober.calculation.api.annotation.ProducerResult;
+import org.bober.calculation.api.annotation.ProducerResultCollection;
+import org.bober.calculation.api.annotation.ProducerResultMap;
 import org.springframework.util.ReflectionUtils;
 
 import java.lang.reflect.Field;
@@ -19,7 +19,7 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 import static java.util.stream.Collectors.toMap;
-import static org.bober.calculation.SpELProcessor.evaluateSpelExpression;
+import static org.bober.calculation.impl.SpELProcessor.evaluateSpelExpression;
 
 class CalcContext {
 

@@ -2,8 +2,8 @@ package org.bober.calculation.impl;
 
 import lombok.experimental.UtilityClass;
 import org.apache.commons.lang3.reflect.FieldUtils;
-import org.bober.calculation.ValuesProducer;
-import org.bober.calculation.annotation.*;
+import org.bober.calculation.api.ValuesProducer;
+import org.bober.calculation.api.annotation.*;
 import org.springframework.beans.factory.annotation.Autowired;
 
 import java.lang.reflect.Field;

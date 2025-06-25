@@ -2,8 +2,8 @@ package org.bober.calculation.impl;
 
 import lombok.SneakyThrows;
 import lombok.extern.slf4j.Slf4j;
-import org.bober.calculation.annotation.GlobalValueProducer;
-import org.bober.calculation.annotation.ProducerResult;
+import org.bober.calculation.api.annotation.GlobalValueProducer;
+import org.bober.calculation.api.annotation.ProducerResult;
 import org.springframework.context.ApplicationContext;
 
 import java.util.List;

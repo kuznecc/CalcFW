@@ -3,7 +3,6 @@ package org.bober.calculation.impl;
 import static java.util.stream.Collectors.toList;
 
 import java.lang.reflect.Field;
-import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -11,10 +10,9 @@ import java.util.concurrent.ForkJoinTask;
 import java.util.concurrent.RecursiveAction;
 import java.util.stream.Stream;
 
-import org.bober.calculation.CalcContextBuilder;
-import org.bober.calculation.CalcFlowException;
-import org.bober.calculation.ContextBuilderUtil;
-import org.bober.calculation.annotation.ProducerResult;
+import org.bober.calculation.api.CalcContextBuilder;
+import org.bober.calculation.api.exception.CalcFlowException;
+import org.bober.calculation.api.annotation.ProducerResult;
 import org.springframework.context.ApplicationContext;
 
 @Deprecated
