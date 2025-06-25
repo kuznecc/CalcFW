@@ -2,26 +2,27 @@ group = 'org.bober'
 version = '1.0-SNAPSHOT'
 
 ext.springVersion = "6.2.8"
+ext.lombokVersion = "1.18.38"
 
 dependencies {
     implementation "org.springframework:spring-beans:$springVersion"
     implementation "org.springframework:spring-context:$springVersion"
     implementation "org.springframework:spring-expression:$springVersion"
     implementation "com.google.guava:guava:19.0"
-    implementation 'org.projectlombok:lombok:1.18.38'
+    implementation "org.projectlombok:lombok:$lombokVersion"
+    annotationProcessor "org.projectlombok:lombok:$lombokVersion"
     implementation 'org.apache.commons:commons-lang3:3.14.0'
     implementation 'org.slf4j:slf4j-api:2.0.17'
-    implementation 'jakarta.annotation:jakarta.annotation-api:2.1.1' // Or a newer version
-    testImplementation "junit:junit:4.13.2"
+    implementation 'jakarta.annotation:jakarta.annotation-api:2.1.1'
     testImplementation "org.testng:testng:7.10.2"
-    testImplementation 'org.assertj:assertj-core:3.27.3'
-    testImplementation 'org.projectlombok:lombok:1.18.38'
+    testImplementation "org.assertj:assertj-core:3.27.3"
+    testImplementation "org.projectlombok:lombok:$lombokVersion"
+    testAnnotationProcessor "org.projectlombok:lombok:$lombokVersion"
     testImplementation "org.springframework:spring-test:$springVersion"
 }
 
 
 test {
     useTestNG()
-    useJUnit()
     jvmArgs += '--add-opens=java.base/java.lang=ALL-UNNAMED'
 }
