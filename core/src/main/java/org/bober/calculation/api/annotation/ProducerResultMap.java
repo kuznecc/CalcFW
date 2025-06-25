@@ -18,17 +18,17 @@ public @interface ProducerResultMap {
     /**
      * Declaration of the value producer results to be collected
      */
-    ProducerResult result();
+    ProducerResult value();
 
     /**
-     * Declaration of the value producer results that will be used as GroupingBy parameter.
+     * Declaration of the value producer results that will be used as `Key` parameter.
      */
-    ProducerResult groupBy() default @ProducerResult(producer = ValuesProducer.class);
+    ProducerResult key() default @ProducerResult(producer = ValuesProducer.class);
 
     /**
-     * Declaration of the PoJo that will be used as GroupingBy parameter.
+     * Declaration of the PoJo that will be used as `Key` parameter.
      */
-    Class<?> groupByPojo() default ValuesProducer.class;
+    Class<?> keyPojo() default ValuesProducer.class;
 
     /**
      * *optional*

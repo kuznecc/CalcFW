@@ -61,14 +61,14 @@ public class ProducerResultMapTestCase extends CalcFlowTestCase<ProducerResultMa
     @AllArgsConstructor
     public static class TestCase {
         @ProducerResultMap(
-                groupBy = @ProducerResult(producer = InitialProducer.class, resultName = InitialProducer.ID),
-                result = @ProducerResult(producer = InitialProducer.class, resultName = InitialProducer.VALUE)
+                key = @ProducerResult(producer = InitialProducer.class, resultName = InitialProducer.ID),
+                value = @ProducerResult(producer = InitialProducer.class, resultName = InitialProducer.VALUE)
         )
         private Map<Integer, Integer> mapAll;
 
         @ProducerResultMap(
-                groupBy = @ProducerResult(producer = InitialProducer.class, resultName = InitialProducer.ID),
-                result = @ProducerResult(producer = InitialProducer.class, resultName = InitialProducer.VALUE),
+                key = @ProducerResult(producer = InitialProducer.class, resultName = InitialProducer.ID),
+                value = @ProducerResult(producer = InitialProducer.class, resultName = InitialProducer.VALUE),
                 having = @ProducerResult(producer = InitialProducer.class, resultName = InitialProducer.GROUP_ID)
         )
         private Map<Integer, Integer> mapGroup;

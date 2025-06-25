@@ -79,7 +79,7 @@ class CalcContext {
     private static Object getProducerResultValueMap(
             Field field, CalcContext thisContext, List<CalcContext> siblingContexts) {
         var vpm = field.getAnnotation(ProducerResultMap.class);
-        ProducerResult result = vpm.result();
+        ProducerResult result = vpm.value();
 
         Predicate<CalcContext> havingPredicate = makeHavingPredicate(field, thisContext);
         Predicate<Object> distinctProducerInstancesPredicate = distinctInstancesPredicate();
@@ -97,13 +97,13 @@ class CalcContext {
     }
 
     private static Function<CalcContext, Object> producerResultMapKeyFunction(Field field, ProducerResultMap vpm) {
-        if (!vpm.groupByPojo().isInterface()) {
-            return branchCxt -> branchCxt.get(vpm.groupByPojo());
+        if (!vpm.keyPojo().isInterface()) {
+            return branchCxt -> branchCxt.get(vpm.keyPojo());
         }
-        var keyProducerType = vpm.groupBy().producer();
+        var keyProducerType = vpm.key().producer();
         return branchCxt -> {
             var keyProducer = (ValuesProducer) branchCxt.get(keyProducerType);
-            return getValueProviderResult(keyProducer, vpm.groupBy().resultName(), null, null);
+            return getValueProviderResult(keyProducer, vpm.key().resultName(), null, null);
         };
     }
 

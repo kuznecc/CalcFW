@@ -94,11 +94,11 @@ class DependencyGraphUtil {
         Class<?> groupByProducer = null;
         if (field.isAnnotationPresent(ProducerResultMap.class)) {
             var prm = field.getAnnotation(ProducerResultMap.class);
-            producer = prm.result().producer();
+            producer = prm.value().producer();
             havingProducer = prm.having().producer();
-            groupByPojo = prm.groupByPojo();
+            groupByPojo = prm.keyPojo();
             validateAssignedPojoType(field, groupByPojo);
-            groupByProducer = prm.groupBy().producer();
+            groupByProducer = prm.key().producer();
         }
         return Stream.of(producer, resultPojo, havingProducer, groupByProducer, groupByPojo)
                 .filter(Objects::nonNull)
