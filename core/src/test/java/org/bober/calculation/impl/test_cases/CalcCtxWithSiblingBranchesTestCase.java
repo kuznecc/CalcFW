@@ -2,9 +2,11 @@ package org.bober.calculation.impl.test_cases;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
-import org.bober.calculation.impl.AbstractValuesProducer;
+import org.bober.calculation.api.ValuesProducer;
 import org.bober.calculation.api.annotation.ProducerResult;
+import org.bober.calculation.impl.AbstractValuesProducer;
 
 import java.util.List;
 import java.util.Map;
@@ -20,10 +22,10 @@ public class CalcCtxWithSiblingBranchesTestCase extends CalcFlowTestCase<CalcCtx
     }
 
     @Override
-    public List<List<? extends AbstractValuesProducer>> getInitialContext() {
+    public List<List<? extends ValuesProducer>> getInitialContexts() {
         return List.of(
-                List.<AbstractValuesProducer>of(new InitialProducer(FIRST_SIBLING_CTX_VALUE)),
-                List.<AbstractValuesProducer>of(new InitialProducer(SECOND_SIBLING_CTX_VALUE))
+                List.of(new InitialProducer(FIRST_SIBLING_CTX_VALUE)),
+                List.of(new InitialProducer(SECOND_SIBLING_CTX_VALUE))
         );
     }
 
@@ -51,6 +53,7 @@ public class CalcCtxWithSiblingBranchesTestCase extends CalcFlowTestCase<CalcCtx
     }
 
     @Data
+    @EqualsAndHashCode(callSuper=false)
     static class Producer extends AbstractValuesProducer {
         public static final String PREFIX = "producer1_";
 

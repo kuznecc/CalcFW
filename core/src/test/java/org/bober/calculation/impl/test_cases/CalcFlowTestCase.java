@@ -1,6 +1,6 @@
 package org.bober.calculation.impl.test_cases;
 
-import org.bober.calculation.impl.AbstractValuesProducer;
+import org.bober.calculation.api.ValuesProducer;
 
 import java.util.List;
 
@@ -24,7 +24,7 @@ abstract public class CalcFlowTestCase<T> {
     /**
      * Initial context to run test case
      */
-    public abstract List<List<? extends AbstractValuesProducer>> getInitialContext();
+    public abstract List<List<? extends ValuesProducer>> getInitialContexts();
 
     public Class<?> getInitialSpringConfig() {
         return Object.class;

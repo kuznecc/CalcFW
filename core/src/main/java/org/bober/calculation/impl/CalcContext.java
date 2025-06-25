@@ -2,12 +2,12 @@ package org.bober.calculation.impl;
 
 import org.apache.commons.lang3.reflect.FieldUtils;
 import org.apache.commons.lang3.tuple.Pair;
-import org.bober.calculation.api.exception.CalcFlowException;
 import org.bober.calculation.api.ValuesProducer;
 import org.bober.calculation.api.annotation.EmbeddedPojo;
 import org.bober.calculation.api.annotation.ProducerResult;
 import org.bober.calculation.api.annotation.ProducerResultCollection;
 import org.bober.calculation.api.annotation.ProducerResultMap;
+import org.bober.calculation.api.exception.CalcFlowException;
 
 import java.lang.reflect.Field;
 import java.util.*;
@@ -23,8 +23,8 @@ class CalcContext {
 
     private final Map<Class<?>, Object> ctxMap;
 
-    public CalcContext(Map<Class<?>, Object> initialCtx) {
-        this.ctxMap = new HashMap<>(initialCtx);
+    public CalcContext(List<? extends ValuesProducer> initialCtx) {
+        this.ctxMap = initialCtx.stream().collect(toMap(Object::getClass, it -> it));
     }
 
     public boolean contains(Class<?> clazz) {
@@ -220,4 +220,5 @@ class CalcContext {
     public void put(Object value) {
         ctxMap.put(value.getClass(), value);
     }
+
 }

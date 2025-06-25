@@ -3,9 +3,10 @@ package org.bober.calculation.impl.test_cases;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import org.bober.calculation.impl.AbstractValuesProducer;
+import org.bober.calculation.api.ValuesProducer;
 import org.bober.calculation.api.annotation.ProducerResult;
 import org.bober.calculation.api.annotation.ProducerResultCollection;
+import org.bober.calculation.impl.AbstractValuesProducer;
 
 import java.util.HashSet;
 import java.util.List;
@@ -27,12 +28,12 @@ public class ProducerResultCollectionTestCase extends CalcFlowTestCase<ProducerR
     }
 
     @Override
-    public List<List<? extends AbstractValuesProducer>> getInitialContext() {
+    public List<List<? extends ValuesProducer>> getInitialContexts() {
         return List.of(
-                List.<AbstractValuesProducer>of(new InitialProducer(FIRST_GROUP, VAL_1_1)),
-                List.<AbstractValuesProducer>of(new InitialProducer(FIRST_GROUP, VAL_1_2)),
-                List.<AbstractValuesProducer>of(new InitialProducer(SECOND_GROUP, VAL_2_1)),
-                List.<AbstractValuesProducer>of(new InitialProducer(SECOND_GROUP, VAL_2_2))
+                List.of(new InitialProducer(FIRST_GROUP, VAL_1_1)),
+                List.of(new InitialProducer(FIRST_GROUP, VAL_1_2)),
+                List.of(new InitialProducer(SECOND_GROUP, VAL_2_1)),
+                List.of(new InitialProducer(SECOND_GROUP, VAL_2_2))
         );
     }
 

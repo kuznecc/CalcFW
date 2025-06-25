@@ -1,11 +1,9 @@
 package org.bober.calculation.impl.test_cases;
 
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
-import lombok.Value;
-import org.bober.calculation.impl.AbstractValuesProducer;
+import lombok.*;
+import org.bober.calculation.api.ValuesProducer;
 import org.bober.calculation.api.annotation.ProducerResult;
+import org.bober.calculation.impl.AbstractValuesProducer;
 
 import java.util.List;
 import java.util.Map;
@@ -30,7 +28,7 @@ public class ProducerResultWithInitialCtxTestCase extends CalcFlowTestCase<Produ
     }
 
     @Override
-    public List<List<? extends AbstractValuesProducer>> getInitialContext() {
+    public List<List<? extends ValuesProducer>> getInitialContexts() {
         return List.of(List.of(new InitialProducer(INITIAL_PRODUCER_VALUE)));
     }
 
@@ -43,6 +41,7 @@ public class ProducerResultWithInitialCtxTestCase extends CalcFlowTestCase<Produ
     }
 
     @Value
+    @EqualsAndHashCode(callSuper=false)
     static class InitialProducer extends AbstractValuesProducer {
 
         private String value;

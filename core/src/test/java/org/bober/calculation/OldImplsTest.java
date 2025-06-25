@@ -44,7 +44,7 @@ public class OldImplsTest {
     public <T> void shouldBuild(CalcContextBuilder builder, CalcFlowTestCase<T> testCaseClazz) {
         var springApplicationCtx = new AnnotationConfigApplicationContext(testCaseClazz.getInitialSpringConfig());
 
-        List<T> actual = testCaseClazz.getInitialContext().stream()
+        List<T> actual = testCaseClazz.getInitialContexts().stream()
                 .map(ctx -> {
                     Map<Class, Object> ctxMap = new HashMap<>();
                     for (Object obj : ctx) {

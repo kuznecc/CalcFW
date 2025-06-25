@@ -2,12 +2,12 @@ package org.bober.calculation.impl;
 
 import lombok.SneakyThrows;
 import lombok.extern.slf4j.Slf4j;
+import org.bober.calculation.api.ValuesProducer;
 import org.bober.calculation.api.annotation.GlobalValueProducer;
 import org.bober.calculation.api.annotation.ProducerResult;
 import org.springframework.context.ApplicationContext;
 
 import java.util.List;
-import java.util.Map;
 import java.util.Objects;
 
 @Slf4j
@@ -16,8 +16,7 @@ public class CalculationFlowBuilder {
     public static <T> List<T> buildClasses(
             Class<T> targetDtoClass,
             ApplicationContext springCtx,
-            List<Map<Class<?>, Object>> initialStateForSiblingCalcContext) {
-
+            List<List<? extends ValuesProducer>> initialStateForSiblingCalcContext) {
         List<CalcContext> siblingContexts =
                 initialStateForSiblingCalcContext.stream().map(CalcContext::new).toList();
 

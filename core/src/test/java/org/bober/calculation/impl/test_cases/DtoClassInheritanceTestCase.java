@@ -1,8 +1,9 @@
 package org.bober.calculation.impl.test_cases;
 
 import lombok.*;
-import org.bober.calculation.impl.AbstractValuesProducer;
+import org.bober.calculation.api.ValuesProducer;
 import org.bober.calculation.api.annotation.ProducerResult;
+import org.bober.calculation.impl.AbstractValuesProducer;
 
 import java.util.List;
 import java.util.Map;
@@ -28,7 +29,7 @@ public class DtoClassInheritanceTestCase extends CalcFlowTestCase<DtoClassInheri
     }
 
     @Override
-    public List<List<? extends AbstractValuesProducer>> getInitialContext() {
+    public List<List<? extends ValuesProducer>> getInitialContexts() {
         return List.of(List.of());
     }
 
@@ -56,6 +57,7 @@ public class DtoClassInheritanceTestCase extends CalcFlowTestCase<DtoClassInheri
 
 
     @Data
+    @EqualsAndHashCode(callSuper=false)
     static class Producer extends AbstractValuesProducer {
         public static final String RESULT1 = "result_1";
         public static final String RESULT2 = "result_2";

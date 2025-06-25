@@ -3,7 +3,7 @@ package org.bober.calculation.impl.test_cases;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import org.bober.calculation.impl.AbstractValuesProducer;
+import org.bober.calculation.api.ValuesProducer;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.context.annotation.Bean;
@@ -31,7 +31,7 @@ public class AutowireSpringBeanTestCase extends CalcFlowTestCase<AutowireSpringB
     }
 
     @Override
-    public List<List<? extends AbstractValuesProducer>> getInitialContext() {
+    public List<List<? extends ValuesProducer>> getInitialContexts() {
         return List.of(List.of());
     }
 

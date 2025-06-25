@@ -2,9 +2,11 @@ package org.bober.calculation.impl.test_cases;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
-import org.bober.calculation.impl.AbstractValuesProducer;
+import org.bober.calculation.api.ValuesProducer;
 import org.bober.calculation.api.annotation.ProducerResult;
+import org.bober.calculation.impl.AbstractValuesProducer;
 
 import java.util.List;
 import java.util.Map;
@@ -32,7 +34,7 @@ public class ProducerResultTestCase extends CalcFlowTestCase<ProducerResultTestC
     }
 
     @Override
-    public List<List<? extends AbstractValuesProducer>> getInitialContext() {
+    public List<List<? extends ValuesProducer>> getInitialContexts() {
         return List.of(List.of());
     }
 
@@ -48,6 +50,7 @@ public class ProducerResultTestCase extends CalcFlowTestCase<ProducerResultTestC
     }
 
     @Data
+    @EqualsAndHashCode(callSuper=false)
     static class Producer1 extends AbstractValuesProducer {
         @Override
         protected Map<String, Object> produce() {
@@ -56,6 +59,7 @@ public class ProducerResultTestCase extends CalcFlowTestCase<ProducerResultTestC
     }
 
     @Data
+    @EqualsAndHashCode(callSuper=false)
     static class Producer2 extends AbstractValuesProducer {
         public static final String RESULT_NAME = "result_name";
 
