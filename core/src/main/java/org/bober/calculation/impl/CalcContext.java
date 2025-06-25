@@ -1,6 +1,5 @@
 package org.bober.calculation.impl;
 
-import lombok.SneakyThrows;
 import org.apache.commons.lang3.reflect.FieldUtils;
 import org.apache.commons.lang3.tuple.Pair;
 import org.bober.calculation.api.exception.CalcFlowException;
@@ -9,7 +8,6 @@ import org.bober.calculation.api.annotation.EmbeddedCalculatedPojo;
 import org.bober.calculation.api.annotation.ProducerResult;
 import org.bober.calculation.api.annotation.ProducerResultCollection;
 import org.bober.calculation.api.annotation.ProducerResultMap;
-import org.springframework.util.ReflectionUtils;
 
 import java.lang.reflect.Field;
 import java.util.*;
@@ -109,14 +107,13 @@ class CalcContext {
         };
     }
 
-    @SneakyThrows
+    /**
+     * Creates a stateful predicate that returns true only for the first occurrence
+     * of a unique object instance it encounters. It checks objects by their identity (reference).
+     */
     private static Predicate<Object> distinctInstancesPredicate() {
-        var objectHashMethod = Object.class.getMethod("hashCode");
-        var seen = new HashSet<>();
-        return producer -> {
-            Object rawObjectHash = ReflectionUtils.invokeMethod(objectHashMethod, producer);
-            return seen.add(rawObjectHash);
-        };
+        Set<Object> seen = Collections.newSetFromMap(new IdentityHashMap<>());
+        return seen::add;
     }
 
     private static Object getProducerResultValueCollection(
