@@ -45,21 +45,6 @@ public class Benchmark_DelayedProducers {
 //    Benchmark_DelayedProducers.recursionMultiThread  avgt   20  0,055 ± 0,009  ms/op      delay=0
 //    Benchmark_DelayedProducers.recursionMultiThread  avgt   20  49,312 ± 0,509  ms/op     delay=5
 
-    @Benchmark
-    @BenchmarkMode(Mode.AverageTime)
-    @OutputTimeUnit(TimeUnit.MILLISECONDS)
-    @Warmup(iterations = 4)
-    @Fork(1)
-    public Object graphSingleThread() throws InstantiationException, IllegalAccessException {
-        CalcFlow flow = CalcFlow.graph();
-        Dto dto = flow.produceClass(Dto.class);
-        return dto;
-    }
-//    Benchmark                                     Mode  Cnt  Score   Error  Units
-//    Benchmark_DelayedProducers.graphSingleThread  avgt   20  0,033 ± 0,001  ms/op     delay=0
-//    Benchmark_DelayedProducers.graphSingleThread  avgt   20  55,672 ± 0,319  ms/op    delay=5
-
-
     public static class Dto {
         @ProducerResult(producer = P1.class)
         public String p1;

@@ -44,11 +44,6 @@ public class Benchmark_SimpleDto {
         Dto dto = flow.produceClass(Dto.class);
         return dto;
     }
-//    Result: 0,008 ±(99.9%) 0,000 ms/op [Average]
-//    Statistics: (min, avg, max) = (0,008, 0,008, 0,009), stdev = 0,000
-//    Confidence interval (99.9%): [0,008, 0,009]
-//    Benchmark                              Mode  Cnt  Score   Error  Units
-//    Benchmark_SimpleDto.graphSingleThread  avgt   20  0,008 ± 0,000  ms/op
 
     public static class Dto {
         @ProducerResult(producer = Producer.class)
@@ -101,16 +96,5 @@ public class Benchmark_SimpleDto {
             return singletonMap(RESULT, (Object) "value");
         }
     }
-
-
-//    Result "testMethod":
-//    0,050 ±(99.9%) 0,001 ms/op [Average]
-//    (min, avg, max) = (0,044, 0,050, 0,060), stdev = 0,002
-//    CI (99.9%): [0,050, 0,051] (assumes normal distribution)
-//
-//    # Run complete. Total time: 00:06:46
-//    Benchmark               Mode  Cnt  Score   Error  Units
-//    MyBenchmark.graphSingleThread  avgt  200  0,050 ± 0,001  ms/op
-
 
 }

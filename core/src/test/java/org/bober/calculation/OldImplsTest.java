@@ -19,7 +19,6 @@ public class OldImplsTest {
     private static List<? extends CalcContextBuilder> legacyCtxBuilders = List.of(
             new CalcContextBuilderRecursion(),
             new CalcContextBuilderParallelRecursion()
-//            new CalcContextBuilderGraph()
     );
 
     private static List<? extends CalcFlowTestCase<?>> testCases = List.of(
