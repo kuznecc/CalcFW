@@ -1,7 +1,6 @@
 group = 'org.bober'
 version = '1.0-SNAPSHOT'
 
-ext.springVersion = "6.2.8"
 ext.lombokVersion = "1.18.38"
 
 dependencies {

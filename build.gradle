@@ -4,6 +4,8 @@ subprojects {
     sourceCompatibility = 21
     targetCompatibility = 21
 
+    ext.springVersion = "6.2.8"
+
     repositories {
         mavenLocal()
         mavenCentral()

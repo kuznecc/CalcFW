@@ -1,6 +1,5 @@
 
 ext.jmhVersion = "1.37"
-ext.springVersion = "6.2.8"
 
 dependencies {
     implementation "org.springframework:spring-context:$springVersion"
