@@ -87,7 +87,7 @@ class CalcContext {
         Map<Object, Object> map = siblingContexts.stream()
                 .filter(havingPredicate)
                 .map(ctx -> Pair.of(
-                        producerResultMapKeyFunction(field, vpm).apply(ctx), (ValuesProducer) ctx.get(result.producer())))
+                        producerResultMapKeyFunction(vpm).apply(ctx), (ValuesProducer) ctx.get(result.producer())))
                 .filter(pair -> distinctProducerInstancesPredicate.test(pair.getValue()))
                 .collect(toMap(
                         Pair::getKey,
@@ -96,7 +96,7 @@ class CalcContext {
         return map;
     }
 
-    private static Function<CalcContext, Object> producerResultMapKeyFunction(Field field, ProducerResultMap vpm) {
+    private static Function<CalcContext, Object> producerResultMapKeyFunction(ProducerResultMap vpm) {
         if (!vpm.keyPojo().isInterface()) {
             return branchCxt -> branchCxt.get(vpm.keyPojo());
         }
