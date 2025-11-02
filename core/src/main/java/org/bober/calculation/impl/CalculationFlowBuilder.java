@@ -1,6 +1,7 @@
 package org.bober.calculation.impl;
 
 import lombok.SneakyThrows;
+import lombok.experimental.UtilityClass;
 import lombok.extern.slf4j.Slf4j;
 import org.bober.calculation.api.ValuesProducer;
 import org.bober.calculation.api.annotation.GlobalValueProducer;
@@ -11,6 +12,7 @@ import java.util.List;
 import java.util.Objects;
 
 @Slf4j
+@UtilityClass
 public class CalculationFlowBuilder {
 
     public static <T> List<T> buildClasses(

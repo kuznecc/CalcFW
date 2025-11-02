@@ -29,7 +29,4 @@ public @interface ProducerResult {
      * Custom alias that may be used within spell expression to reference to the producer result
      */
     String expAlias() default NO_EXP_ALIAS;
-
-    @Deprecated
-    boolean required() default true;
 }
