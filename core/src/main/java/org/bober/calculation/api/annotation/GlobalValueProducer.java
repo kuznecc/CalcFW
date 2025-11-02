@@ -1,5 +1,7 @@
 package org.bober.calculation.api.annotation;
 
+import org.bober.calculation.api.ValuesProducer;
+
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
@@ -15,5 +17,5 @@ public @interface GlobalValueProducer {
     /**
      * Calc ctx branches that have the same value of the specified value producer will get the same instance.
      */
-    ProducerResult having();
+    ProducerResult having() default @ProducerResult(producer = ValuesProducer.class);
 }

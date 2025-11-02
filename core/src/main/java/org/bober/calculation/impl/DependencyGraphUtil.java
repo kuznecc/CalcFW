@@ -20,8 +20,6 @@ class DependencyGraphUtil {
 
     private static final Map<Class<?>, List<Class<?>>> classDependenciesCache = new HashMap<>();
 
-    // ====================== Relation graph ================
-
     /**
      * Returns a list of field value provider classes involved in targetClass instance building process.
      * The list is ordered by the value providers initialization sequence.
@@ -59,16 +57,20 @@ class DependencyGraphUtil {
                 dependencies.add(producerType);
             });
         }
+        if (dependencies.stream().anyMatch(Class::isInterface)) {
+            throw new IllegalStateException(clazz.getSimpleName() + " refers to interface instead of producer class.");
+        }
 
         return List.copyOf(dependencies);
     }
 
     private static List<Class<?>> extractProducerTypes(Class<?> clazz) {
         if (clazz.isAnnotationPresent(GlobalValueProducer.class)) {
-            var havingProducer =
-                    clazz.getAnnotation(GlobalValueProducer.class).having().producer();
+            var havingProducer = clazz.getAnnotation(GlobalValueProducer.class).having().producer();
 
-            return List.of(havingProducer);
+            if (!ValuesProducer.class.equals(havingProducer)) {
+                return List.of(havingProducer);
+            }
         }
         return List.of();
     }
