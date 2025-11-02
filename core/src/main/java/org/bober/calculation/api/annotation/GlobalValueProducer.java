@@ -15,6 +15,7 @@ import java.lang.annotation.Target;
 public @interface GlobalValueProducer {
 
     /**
+     * *optional*
      * Calc ctx branches that have the same value of the specified value producer will get the same instance.
      */
     ProducerResult having() default @ProducerResult(producer = ValuesProducer.class);
