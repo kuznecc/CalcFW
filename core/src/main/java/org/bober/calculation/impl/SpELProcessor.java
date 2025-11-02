@@ -1,5 +1,6 @@
 package org.bober.calculation.impl;
 
+import lombok.experimental.UtilityClass;
 import org.bober.calculation.api.ValuesProducer;
 import org.bober.calculation.api.annotation.ProducerResult;
 import org.springframework.expression.Expression;
@@ -11,12 +12,12 @@ import java.lang.reflect.Field;
 import java.util.HashMap;
 import java.util.Map;
 
-
+@UtilityClass
 public class SpELProcessor {
 
-    private static ExpressionParser parser = new SpelExpressionParser();
+    private final static ExpressionParser parser = new SpelExpressionParser();
 
-    private static Map<String, Expression> cachedExpressions = new HashMap<>();
+    private final static Map<String, Expression> cachedExpressions = new HashMap<>();
 
     public static boolean isItSpelOnFieldDetected(Field field) {
         ProducerResult vpr = field.getAnnotation(ProducerResult.class);
