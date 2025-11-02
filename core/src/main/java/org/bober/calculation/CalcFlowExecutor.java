@@ -25,7 +25,11 @@ public class CalcFlowExecutor {
      * @param initialCalcContextsForBranches A list of initial contexts for each execution branch.
      * @return A list of populated DTOs, one for each calc ctx branch.
      */
-    public <T> List<T> produceClasses(Class<T> dtoClass, List<List<? extends ValuesProducer>> initialCalcContextsForBranches) {
+    public <T> List<T> produce(Class<T> dtoClass, List<List<? extends ValuesProducer>> initialCalcContextsForBranches) {
         return CalculationFlowBuilder.buildClasses(dtoClass, springAppCtx, initialCalcContextsForBranches);
+    }
+
+    public <T> T produceOne(Class<T> dtoClass, List<? extends ValuesProducer> initialCalcContexts) {
+        return produce(dtoClass, List.of(initialCalcContexts)).getFirst();
     }
 }

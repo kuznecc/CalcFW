@@ -44,4 +44,4 @@ new dto-instance.
 
 ###Examples:
 
-[Demonstration class](https://github.com/kuznecc/GranularCalculationFramework/blob/master/src/test/java/org/bober/calculation/Demonstration.java)
+[Demonstration class](https://github.com/kuznecc/GranularCalculationFramework/blob/master/src/test/java/org/bober/calculation/CalcFlowExecutorTest.java)
