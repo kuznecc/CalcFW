@@ -1,11 +1,9 @@
 
-ext.jmhVersion = "1.6.2"
+ext.jmhVersion = "1.37"
 
 dependencies {
-    compile "org.openjdk.jmh:jmh-core:${jmhVersion}"
-    compile "org.openjdk.jmh:jmh-generator-annprocess:${jmhVersion}"
-    compile project(":core")
+    implementation "org.springframework:spring-context:$springVersion"
+    implementation "org.openjdk.jmh:jmh-core:${jmhVersion}"
+    implementation "org.openjdk.jmh:jmh-generator-annprocess:${jmhVersion}"
+    implementation project(":core")
 }
-
-sourceCompatibility = 1.8
-targetCompatibility = 1.8
